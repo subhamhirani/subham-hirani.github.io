@@ -426,21 +426,30 @@ img { max-width: 100%; display: block; }
 /* ═════════════════════════════════
    SKILLS
    ═════════════════════════════════ */
-.skills-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-}
 .skill-card {
-  position: relative; padding: 24px; overflow: hidden;
+  position: relative; padding: 26px; overflow: hidden;
 }
 .skill-card .skill-icon {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; border-radius: 10px;
-  background: var(--blue-dim); border: 1px solid var(--border);
-  font-size: 18px; margin-bottom: 14px;
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.2);
+  margin-bottom: 16px; transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s, border-color .3s, box-shadow .3s;
 }
-.skill-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.skill-card .skill-icon svg {
+  width: 24px; height: 24px; transition: transform .3s cubic-bezier(.22,1,.36,1), filter .3s;
+}
+.skill-card:hover .skill-icon {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(59,130,246,.15); border-color: rgba(59,130,246,.4);
+  box-shadow: 0 0 20px rgba(59,130,246,.25);
+}
+.skill-card:hover .skill-icon svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(59,130,246,.6));
+}
+.skill-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: var(--t1); }
 .skill-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.skill-card:hover .chip { color: var(--blue); border-color: var(--border); background: var(--blue-dim); }
+.skill-card:hover .chip { color: var(--blue); border-color: rgba(59,130,246,.3); background: rgba(59,130,246,.12); }
 
 /* ═════════════════════════════════
    CONTACT
@@ -871,7 +880,11 @@ footer {
 
     <div class="skills-grid">
       <div class="glass skill-card glass-blue reveal">
-        <div class="skill-icon">🌐</div>
+        <div class="skill-icon" style="background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
         <h3>Networking</h3>
         <div class="chips">
           <span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">DHCP</span>
@@ -881,7 +894,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-violet reveal">
-        <div class="skill-icon">🐳</div>
+        <div class="skill-icon" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12.5c0 4-3.5 7.5-8 7.5S5 16.5 5 12.5s3.5-7.5 8-7.5 9 3.5 9 7.5z"/><path d="M7 10h.01"/><path d="M11 10h.01"/><path d="M15 10h.01"/><path d="M7 14h.01"/><path d="M11 14h.01"/><path d="M15 14h.01"/><path d="M2 12h3"/><path d="M12 2v3"/>
+          </svg>
+        </div>
         <h3>Containers &amp; DevOps</h3>
         <div class="chips">
           <span class="chip">Docker</span><span class="chip">Docker Compose</span>
@@ -890,7 +907,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-green reveal">
-        <div class="skill-icon">🖥️</div>
+        <div class="skill-icon" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+        </div>
         <h3>Windows Server &amp; AD</h3>
         <div class="chips">
           <span class="chip">Server 2025</span><span class="chip">Active Directory</span>
@@ -899,7 +920,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-amber reveal">
-        <div class="skill-icon">🐧</div>
+        <div class="skill-icon" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+        </div>
         <h3>Linux</h3>
         <div class="chips">
           <span class="chip">Ubuntu</span><span class="chip">CentOS</span>
@@ -908,7 +933,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-blue reveal">
-        <div class="skill-icon">☁️</div>
+        <div class="skill-icon" style="background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>
+          </svg>
+        </div>
         <h3>Cloud (AWS)</h3>
         <div class="chips">
           <span class="chip">EC2</span><span class="chip">VPC</span>
@@ -917,7 +946,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-violet reveal">
-        <div class="skill-icon">🛡️</div>
+        <div class="skill-icon" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
         <h3>Security &amp; SIEM</h3>
         <div class="chips">
           <span class="chip">Wazuh SIEM</span><span class="chip">Firewall Hardening</span>
@@ -926,7 +959,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-green reveal">
-        <div class="skill-icon">⚙️</div>
+        <div class="skill-icon" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
         <h3>Automation &amp; Scripting</h3>
         <div class="chips">
           <span class="chip">Python</span><span class="chip">FastAPI</span>
@@ -935,7 +972,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-amber reveal">
-        <div class="skill-icon">🤖</div>
+        <div class="skill-icon" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
         <h3>AI &amp; LLM Integration</h3>
         <div class="chips">
           <span class="chip">Groq API</span><span class="chip">Gemini</span>
@@ -944,7 +985,11 @@ footer {
         </div>
       </div>
       <div class="glass skill-card glass-blue reveal">
-        <div class="skill-icon">📋</div>
+        <div class="skill-icon" style="background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
         <h3>Documentation</h3>
         <div class="chips">
           <span class="chip">Topology Diagrams</span><span class="chip">Firewall Matrices</span>
